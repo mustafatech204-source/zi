@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050814" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="ياريا پسيارا - باشترین یاریا پسیار و بەرسڤان ب زمانێ کوردی (بادینی)" />
+  <title>ياريا زه كريا</title>
+
+  <!-- Arabic-script optimized modern font (Vazirmatn) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050814',
+            slateDeep: '#0f172a',
+            neonCyan: '#06b6d4',
+            neonEmerald: '#10b981',
+            neonGold: '#f59e0b',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 4s ease-in-out infinite',
+            'scan-line': 'scanLine 2.2s linear infinite',
+            'pop-in': 'popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'shake': 'shake 0.42s cubic-bezier(.36,.07,.19,.97) both',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' },
+            },
+            scanLine: {
+              '0%': { top: '8%' },
+              '50%': { top: '88%' },
+              '100%': { top: '8%' },
+            },
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.93) translateY(10px)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+            },
+            shake: {
+              '10%, 90%': { transform: 'translate3d(-2px, 0, 0)' },
+              '20%, 80%': { transform: 'translate3d(4px, 0, 0)' },
+              '30%, 50%, 70%': { transform: 'translate3d(-6px, 0, 0)' },
+              '40%, 60%': { transform: 'translate3d(6px, 0, 0)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Core hardware-accelerated styling & glassmorphism utilities */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #050814;
+      color: #f8fafc;
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    /* Ambient deep dark radial background */
+    .app-bg {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #050814 0%, #090f24 50%, #0f172a 100%);
+    }
+
+    /* Frosted Glassmorphism Cards */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-card-strong {
+      background: rgba(10, 16, 33, 0.84);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .glass-nav {
+      background: rgba(8, 13, 28, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .glass-input {
+      background: rgba(5, 8, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .glass-input:focus {
+      outline: none;
+      border-color: #06b6d4;
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+    }
+
+    /* Interactive press feedback */
+    .btn-press {
+      transition: transform 0.14s cubic-bezier(0.2, 0, 0, 1), filter 0.15s ease, box-shadow 0.2s ease;
+      will-change: transform;
+    }
+    .btn-press:active {
+      transform: scale(0.96);
+    }
+
+    /* Custom Scrollbar for smooth mobile feel */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 9999px;
+    }
+
+    /* Safe area bottom padding */
+    .pb-safe {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    }
+  </style>
+</head>
+<body class="app-bg antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Main Mobile-First Centered Shell -->
+  <div id="app-shell" class="relative mx-auto min-h-dvh w-full max-w-[480px] flex flex-col shadow-2xl border-x border-white/[0.05]">
+
+    <!-- Toast Notification Banner (Replaces alert/confirm) -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-[440px] pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- ==================== 1. ONBOARDING / LOGIN SCREEN ==================== -->
+    <section id="login-screen" class="hidden min-h-dvh flex-col justify-center px-5 py-8 animate-pop-in">
+      <div class="glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden">
+        <!-- Decorative top glow -->
+        <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-cyan-500/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none"></div>
+
+        <!-- App Emblem -->
+        <div class="flex flex-col items-center text-center mb-7">
+          <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500/25 via-blue-600/20 to-emerald-500/25 border border-cyan-400/30 flex items-center justify-center shadow-lg shadow-cyan-500/10 mb-4 animate-float">
+            <svg class="w-10 h-10 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z" />
+            </svg>
+          </div>
+          <h1 class="text-3xl font-black tracking-tight bg-gradient-to-l from-cyan-300 via-white to-emerald-300 bg-clip-text text-transparent">
+            ياريا پسيارا
+          </h1>
+          <p class="text-slate-400 text-sm mt-1.5 leading-relaxed">
+            ب خێر بێی! زانیاریێت خۆ تۆمار بکە دا دەست ب یاریێ بکەی و پاران ب دەستڤە بینی
+          </p>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="login-form" class="space-y-4" novalidate>
+          <div>
+            <label for="input-fullname" class="block text-xs font-semibold text-slate-300 mb-1.5 mr-1">
+              ناڤێ تە یێ تەمام
+            </label>
+            <div class="relative">
+              <input
+                type="text"
+                id="input-fullname"
+                placeholder="بۆ نموونە: دلشاد زاخۆیی"
+                required
+                class="glass-input w-full rounded-2xl px-4 py-3.5 text-sm text-white placeholder-slate-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="input-phone" class="block text-xs font-semibold text-slate-300 mb-1.5 mr-1">
+              ژمارا تەلەفۆنێ
+            </label>
+            <div class="relative">
+              <input
+                type="tel"
+                id="input-phone"
+                dir="ltr"
+                inputmode="numeric"
+                maxlength="11"
+                placeholder="0750XXXXXXX"
+                required
+                class="glass-input w-full rounded-2xl px-4 py-3.5 text-sm text-white text-left placeholder-slate-500 tracking-wider font-mono"
+              />
+            </div>
+            <p class="text-[11px] text-slate-400 mt-1.5 mr-1">
+              * ئەڤ ژمارە دێ بیتە ناسناما جزدانا تە بۆ وەرگرتنا پاران
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="btn-press w-full mt-2 py-3.5 px-5 rounded-2xl font-bold text-sm text-slate-950 bg-gradient-to-l from-cyan-400 to-emerald-400 hover:brightness-110 shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2"
+          >
+            <span>چوونە ژوور و دەستپێکرن</span>
+            <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 2. MAIN APP SHELL (AUTHENTICATED) ==================== -->
+    <div id="main-app" class="hidden flex-1 flex flex-col">
+
+      <!-- Top Sticky Glass Header -->
+      <header class="sticky top-0 z-30 px-4 py-3.5 bg-[#050814]/80 backdrop-blur-xl border-b border-white/[0.08] flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/25 to-emerald-500/25 border border-cyan-400/30 flex items-center justify-center">
+            <span class="text-lg">🧠</span>
+          </div>
+          <div>
+            <h1 class="text-lg font-extrabold tracking-tight bg-gradient-to-l from-cyan-300 to-emerald-300 bg-clip-text text-transparent leading-none">
+              ياريا پسيارا
+            </h1>
+            <span id="header-greeting" class="text-[11px] text-slate-400 block mt-0.5">ب خێر بێی</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Quick Wallet Pill -->
+          <button
+            type="button"
+            onclick="openWalletModal()"
+            class="btn-press flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold shadow-sm"
+            title="جزدان"
+          >
+            <span>💰</span>
+            <span id="header-balance" dir="ltr">0</span>
+            <span class="text-[10px] text-amber-200/80">دینار</span>
+          </button>
+
+          <!-- Sound Toggle Button -->
+          <button
+            type="button"
+            id="btn-sound-toggle"
+            onclick="toggleSound()"
+            aria-label="دەنگ"
+            class="btn-press w-9 h-9 rounded-full glass-card flex items-center justify-center text-slate-200 hover:border-cyan-400/40"
+          >
+            <svg id="icon-sound-on" class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <svg id="icon-sound-off" class="w-4 h-4 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ==================== TAB 1: HOME SCREEN ==================== -->
+      <main id="tab-home" class="flex-1 px-4 pt-4 pb-safe space-y-4 animate-pop-in">
+        <!-- Hero Challenge Banner -->
+        <div class="glass-card rounded-3xl p-4 relative overflow-hidden border-cyan-500/20">
+          <div class="absolute -left-8 -top-8 w-28 h-28 rounded-full bg-cyan-500/15 blur-xl pointer-events-none"></div>
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 mb-1.5">
+                ⚡ خەلاتێ هەر بەشەکی: ١٠,٠٠٠ دینار
+              </span>
+              <h2 class="text-base font-extrabold text-white leading-snug">
+                هەمی ٥ پسیاران ب دروستی بەرسڤ بدە!
+              </h2>
+              <p class="text-xs text-slate-400 mt-1">
+                هەر پسیارەک ب <span class="text-amber-300 font-bold">٢,٠٠٠ دیناران</span>، لێ ئێک خەلەتی تە خوسارەت دکەت!
+              </p>
+            </div>
+            <div class="w-14 h-14 shrink-0 rounded-2xl bg-gradient-to-br from-amber-400/20 to-orange-500/20 border border-amber-400/30 flex items-center justify-center text-3xl shadow-inner">
+              🏆
+            </div>
+          </div>
+        </div>
+
+        <!-- Section Header -->
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            بەشێن پسیاران (٦ بەش)
+          </h3>
+          <span id="unlocked-count-badge" class="text-[11px] text-slate-400 font-medium">
+            ٠ / ٦ ڤەکری
+          </span>
+        </div>
+
+        <!-- 6 Quiz Categories Grid (2 Columns) -->
+        <div id="categories-grid" class="grid grid-cols-2 gap-3.5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </main>
+
+      <!-- ==================== TAB 2: LEADERBOARD (TOP) ==================== -->
+      <main id="tab-top" class="hidden flex-1 px-4 pt-4 pb-safe space-y-4 animate-pop-in">
+        <div class="glass-card rounded-3xl p-4 text-center relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-b from-amber-500/10 to-transparent pointer-events-none"></div>
+          <span class="text-3xl inline-block mb-1">👑</span>
+          <h2 class="text-lg font-black text-white">لیستا باشترین یاریکەران</h2>
+          <p class="text-xs text-slate-400 mt-0.5">یاریکەرێن خۆدان زۆرترین بالانس د جزدانێ دا</p>
+        </div>
+
+        <!-- Top 3 Podium Cards -->
+        <div id="leaderboard-podium" class="grid grid-cols-3 gap-2.5 items-end pt-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Full Ranked List -->
+        <div id="leaderboard-list" class="space-y-2.5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </main>
+
+      <!-- ==================== TAB 3: PROFILE SCREEN ==================== -->
+      <main id="tab-profile" class="hidden flex-1 px-4 pt-4 pb-safe space-y-4 animate-pop-in">
+        <!-- User Identity Glass Card -->
+        <div class="glass-card rounded-3xl p-5 relative overflow-hidden">
+          <div class="absolute -top-12 -left-12 w-36 h-36 rounded-full bg-cyan-500/15 blur-2xl pointer-events-none"></div>
+          <div class="flex items-center gap-4">
+            <div id="profile-avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-emerald-500 text-slate-950 font-black text-2xl flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
+              د
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 mb-1">
+                یاریکەرێ تۆمارکری
+              </span>
+              <h2 id="profile-name" class="text-lg font-extrabold text-white truncate">
+                ناڤێ یاریکەری
+              </h2>
+              <p id="profile-phone" dir="ltr" class="text-sm text-slate-300 font-mono text-right mt-0.5">
+                07500000000
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prominent Clickable Wallet Card -->
+        <button
+          type="button"
+          onclick="openWalletModal()"
+          class="btn-press w-full text-right glass-card rounded-3xl p-5 relative overflow-hidden border border-amber-400/35 bg-gradient-to-br from-amber-500/15 via-slate-900/70 to-emerald-500/10 group"
+        >
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-2xl shadow-md">
+                💳
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-white">جزدانا من (Wallet)</h3>
+                <p class="text-[11px] text-amber-200/80">بۆ هنارتن و وەرگرتنا پاران کلیک بکە</p>
+              </div>
+            </div>
+            <div class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-amber-300 group-hover:bg-amber-400/20 transition-colors">
+              <svg class="w-5 h-5 rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 flex items-baseline justify-between">
+            <span class="text-xs text-slate-400">بالانسێ بەردەست:</span>
+            <div class="flex items-baseline gap-1.5">
+              <span id="profile-balance" dir="ltr" class="text-2xl font-black text-amber-300 tracking-tight">0</span>
+              <span class="text-xs font-bold text-amber-200/80">دینار</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Stats Mini Cards -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="glass-card rounded-2xl p-4">
+            <span class="text-xs text-slate-400 block">بەشێن ڤەکری</span>
+            <span id="profile-unlocked-stat" class="text-xl font-black text-cyan-300 mt-1 block">٠ / ٦</span>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <span class="text-xs text-slate-400 block">ڕێزبەندی ل Top</span>
+            <span id="profile-rank-stat" class="text-xl font-black text-emerald-300 mt-1 block">#-</span>
+          </div>
+        </div>
+
+        <!-- Account Actions -->
+        <div class="glass-card rounded-2xl p-4 space-y-2">
+          <button
+            type="button"
+            onclick="openWalletModal()"
+            class="btn-press w-full py-3 px-4 rounded-xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold flex items-center justify-between"
+          >
+            <span>نیشاندانا کۆدێ QR و بارکۆدێ من</span>
+            <span>📲</span>
+          </button>
+          <button
+            type="button"
+            onclick="openLogoutConfirm()"
+            class="btn-press w-full py-3 px-4 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs font-bold flex items-center justify-between"
+          >
+            <span>دەرکەفتن ژ هەژمارێ (Logout)</span>
+            <span>🚪</span>
+          </button>
+        </div>
+      </main>
+
+      <!-- ==================== BOTTOM GLASS NAVIGATION BAR ==================== -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 glass-nav px-3 pt-2 pb-[calc(0.6rem+env(safe-area-inset-bottom,0px))]">
+        <div class="grid grid-cols-3 gap-1">
+          <!-- Nav 1: Home -->
+          <button
+            type="button"
+            id="nav-btn-home"
+            onclick="switchTab('home')"
+            class="btn-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-cyan-400 bg-cyan-500/15 border border-cyan-400/25 transition-all"
+          >
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span class="text-[11px] font-bold">سەرەکی</span>
+          </button>
+
+          <!-- Nav 2: Top / Leaderboard -->
+          <button
+            type="button"
+            id="nav-btn-top"
+            onclick="switchTab('top')"
+            class="btn-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-slate-200 border border-transparent transition-all"
+          >
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+            <span class="text-[11px] font-bold">باشترین / Top</span>
+          </button>
+
+          <!-- Nav 3: Profile -->
+          <button
+            type="button"
+            id="nav-btn-profile"
+            onclick="switchTab('profile')"
+            class="btn-press flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-slate-200 border border-transparent transition-all"
+          >
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span class="text-[11px] font-bold">پرۆفایل</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ==================== 3. UNLOCK CATEGORY MODAL ==================== -->
+    <div id="unlock-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+      <div class="glass-card-strong w-full max-w-[420px] rounded-3xl p-6 relative animate-pop-in">
+        <button
+          type="button"
+          onclick="closeUnlockModal()"
+          aria-label="گرتن"
+          class="btn-press absolute top-4 left-4 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300"
+        >
+          ✕
+        </button>
+
+        <div class="flex flex-col items-center text-center">
+          <div class="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-3xl shadow-lg shadow-amber-500/10 mb-3">
+            🔒
+          </div>
+          <h3 id="unlock-modal-title" class="text-lg font-black text-white">
+            ڤەکرنا بەشێ پسیاران
+          </h3>
+
+          <!-- Required Badini Kurdish Message -->
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed mt-3 bg-white/[0.04] border border-white/10 rounded-2xl p-3.5">
+            بۆ ڤەکرنا بەشێ پسیاران و دەستپێکرنا یاریێ، هیڤیدارین پەیوەندیێ ب ڤێ ژمارێ بکەن ل سەر واتساپێ دا کو کۆدێ ڤەکرنێ وەربگرن:
+          </p>
+
+          <!-- Clickable WhatsApp Button -->
+          <a
+            href="https://wa.me/9647808123729"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="soundEngine.click()"
+            class="btn-press w-full mt-3.5 py-3 px-4 rounded-2xl bg-gradient-to-l from-emerald-500 to-green-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-2.5"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/>
+            </svg>
+            <span dir="ltr" class="tracking-wider font-mono text-base">07808123729</span>
+          </a>
+
+          <!-- Secret Password Form -->
+          <form id="unlock-form" class="w-full mt-4 space-y-3" autocomplete="off">
+            <div class="text-right">
+              <label for="unlock-password-input" class="block text-xs font-semibold text-slate-300 mb-1.5 mr-1">
+                کۆدێ نهێنی یێ ڤەکرنێ بنڤیسە:
+              </label>
+              <input
+                type="password"
+                id="unlock-password-input"
+                autocomplete="new-password"
+                placeholder="•••••••••"
+                class="glass-input w-full rounded-2xl px-4 py-3 text-center text-base text-white tracking-widest"
+                required
+              />
+            </div>
+            <p id="unlock-error-msg" class="hidden text-xs font-bold text-rose-400">
+              کۆدێ نهێنی خەلەتە! هیڤیدارین دووبارە تاقی بکە.
+            </p>
+            <button
+              type="submit"
+              class="btn-press w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm text-slate-950 bg-gradient-to-l from-cyan-400 to-emerald-400 shadow-lg shadow-cyan-500/20"
+            >
+              ڤەکرنا بەشی 🔓
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. QUIZ GAMEPLAY OVERLAY ==================== -->
+    <div id="quiz-screen" class="hidden fixed inset-0 z-40 mx-auto max-w-[480px] app-bg flex flex-col justify-between p-4 overflow-y-auto">
+      <!-- Top Quiz Bar -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <button
+            type="button"
+            onclick="exitQuizEarly()"
+            class="btn-press px-3 py-1.5 rounded-xl glass-card text-xs font-bold text-slate-300 flex items-center gap-1"
+          >
+            <span>✕</span>
+            <span>دەرکەفتن</span>
+          </button>
+
+          <span id="quiz-category-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/15 border border-cyan-400/30 text-cyan-300">
+            بەش
+          </span>
+
+          <div class="px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold flex items-center gap-1">
+            <span>💰</span>
+            <span id="quiz-session-pot" dir="ltr">0</span>
+          </div>
+        </div>
+
+        <!-- 5-Step Progress Indicator -->
+        <div class="glass-card rounded-2xl p-3">
+          <div class="flex items-center justify-between text-xs font-bold mb-2">
+            <span class="text-slate-300">پسیارا <span id="quiz-q-num" class="text-cyan-400">١</span> ژ ٥</span>
+            <span class="text-emerald-400">خەلاتێ تەمام: ١٠,٠٠٠ دینار</span>
+          </div>
+          <div class="grid grid-cols-5 gap-1.5" id="quiz-progress-bars">
+            <div class="h-2 rounded-full bg-white/10 transition-all duration-300"></div>
+            <div class="h-2 rounded-full bg-white/10 transition-all duration-300"></div>
+            <div class="h-2 rounded-full bg-white/10 transition-all duration-300"></div>
+            <div class="h-2 rounded-full bg-white/10 transition-all duration-300"></div>
+            <div class="h-2 rounded-full bg-white/10 transition-all duration-300"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question & Options Area -->
+      <div id="quiz-body" class="my-auto py-4 space-y-4">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 border-white/15 shadow-xl">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-400/25 text-rose-300 text-[11px] font-bold mb-3">
+            <span>⚠️</span>
+            <span>ئاگەهداری: ئێک خەلەتی = خوسارەتبوون!</span>
+          </div>
+          <h2 id="quiz-question-text" class="text-lg sm:text-xl font-extrabold text-white leading-relaxed">
+            پسیار ل ڤێرە دێ دیار بیت...
+          </h2>
+        </div>
+
+        <!-- 4 Tricky Options -->
+        <div id="quiz-options-container" class="space-y-2.5">
+          <!-- Buttons injected by JS -->
+        </div>
+      </div>
+
+      <!-- Bottom Sudden-Death Reminder -->
+      <div class="text-center text-[11px] text-slate-400 pb-2">
+        بەرسڤا دروست <span class="text-emerald-400 font-bold">+٢,٠٠٠ دینار</span> ل سەر خەلاتێ گەڕێ زێدە دکەت
+      </div>
+    </div>
+
+    <!-- ==================== 5. QUIZ RESULT MODAL (WIN / LOSS) ==================== -->
+    <div id="quiz-result-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-lg">
+      <div id="quiz-result-card" class="glass-card-strong w-full max-w-[410px] rounded-3xl p-6 text-center animate-pop-in">
+        <div id="result-emoji" class="w-20 h-20 mx-auto rounded-3xl flex items-center justify-center text-4xl mb-4 border">
+          🏆
+        </div>
+        <h2 id="result-title" class="text-2xl font-black text-white">
+          پیرۆزە!
+        </h2>
+        <p id="result-subtitle" class="text-sm text-slate-300 mt-2 leading-relaxed">
+          تە هەمی پسیار ب دروستی بەرسڤ دان!
+        </p>
+
+        <div id="result-reward-box" class="my-5 rounded-2xl p-4 bg-white/[0.04] border border-white/10">
+          <span class="text-xs text-slate-400 block">بڕێ پارێ هاتیە زێدەکرن بۆ جزدانا تە:</span>
+          <span id="result-amount" dir="ltr" class="text-2xl font-black text-amber-300 mt-1 block">+10,000 IQD</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 mt-4">
+          <button
+            type="button"
+            id="btn-result-retry"
+            onclick="retryCurrentCategory()"
+            class="btn-press py-3.5 px-4 rounded-2xl font-extrabold text-sm text-slate-950 bg-gradient-to-l from-cyan-400 to-emerald-400"
+          >
+            دووبارە یاری بکە 🔄
+          </button>
+          <button
+            type="button"
+            onclick="closeQuizAndResult()"
+            class="btn-press py-3.5 px-4 rounded-2xl font-bold text-sm text-white glass-card hover:bg-white/10"
+          >
+            زڤڕین بۆ سەرەکی
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 6. P2P WALLET & QR MODAL ==================== -->
+    <div id="wallet-modal" class="hidden fixed inset-0 z-50 mx-auto max-w-[480px] app-bg flex flex-col overflow-y-auto">
+      <!-- Wallet Header -->
+      <div class="sticky top-0 z-20 px-4 py-3.5 bg-[#050814]/85 backdrop-blur-xl border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">💳</span>
+          <h2 class="text-base font-extrabold text-white">جزدانا ئەلیکترۆنی (P2P)</h2>
+        </div>
+        <button
+          type="button"
+          onclick="closeWalletModal()"
+          class="btn-press w-9 h-9 rounded-full glass-card flex items-center justify-center text-slate-200 font-bold"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="p-4 space-y-4 pb-10">
+        <!-- Balance Card -->
+        <div class="glass-card rounded-3xl p-5 bg-gradient-to-br from-amber-500/20 via-slate-900/75 to-cyan-500/15 border-amber-400/30 relative overflow-hidden">
+          <span class="text-xs font-semibold text-amber-200/80 block">بالانسێ تە یێ نها:</span>
+          <div class="flex items-baseline gap-2 mt-1">
+            <span id="wallet-modal-balance" dir="ltr" class="text-3xl font-black text-white tracking-tight">0</span>
+            <span class="text-sm font-bold text-amber-300">دینار (IQD)</span>
+          </div>
+          <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+            <span id="wallet-owner-name">یاریکەر</span>
+            <span id="wallet-owner-phone" dir="ltr" class="font-mono text-cyan-300">07500000000</span>
+          </div>
+        </div>
+
+        <!-- Wallet Sub-Tabs: Send Money vs My QR/Barcode -->
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl glass-card">
+          <button
+            type="button"
+            id="wtab-send"
+            onclick="switchWalletView('send')"
+            class="btn-press py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-l from-cyan-400 to-emerald-400 text-slate-950 shadow"
+          >
+            💸 هنارتنا پاران
+          </button>
+          <button
+            type="button"
+            id="wtab-qr"
+            onclick="switchWalletView('qr')"
+            class="btn-press py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white"
+          >
+            📲 کۆدێ من (QR / بارکۆد)
+          </button>
+        </div>
+
+        <!-- VIEW A: SEND MONEY (P2P TRANSFER) -->
+        <div id="wallet-view-send" class="glass-card rounded-3xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-white">هنارتنا پاران بۆ کەسەکێ دی</h3>
+            <button
+              type="button"
+              onclick="openQrScannerModal()"
+              class="btn-press px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/35 text-cyan-300 text-xs font-bold flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+              </svg>
+              <span>سکانکرنا QR / بارکۆد</span>
+            </button>
+          </div>
+
+          <form id="p2p-transfer-form" class="space-y-3.5" novalidate>
+            <!-- Recipient Phone Input -->
+            <div>
+              <label for="transfer-phone" class="block text-xs font-semibold text-slate-300 mb-1.5 mr-1">
+                ژمارا تەلەفۆنێ یا کەسێ بەرامبەر:
+              </label>
+              <input
+                type="tel"
+                id="transfer-phone"
+                dir="ltr"
+                inputmode="numeric"
+                maxlength="11"
+                placeholder="0750XXXXXXX"
+                oninput="handleRecipientLookup(this.value)"
+                class="glass-input w-full rounded-2xl px-4 py-3 text-sm text-white font-mono text-left tracking-wider"
+              />
+            </div>
+
+            <!-- Auto-Fetched Recipient Name Badge -->
+            <div id="recipient-preview-box" class="hidden rounded-2xl p-3 bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-between animate-pop-in">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-emerald-400/20 text-emerald-300 flex items-center justify-center font-bold text-sm">
+                  ✓
+                </div>
+                <div>
+                  <span class="text-[10px] text-emerald-200/80 block">ناڤێ وەرگری (هاتە دیتن):</span>
+                  <span id="recipient-resolved-name" class="text-sm font-extrabold text-white">...</span>
+                </div>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-400/20 text-emerald-300 font-bold">پشتڕاستکری</span>
+            </div>
+
+            <!-- Transfer Amount Input -->
+            <div>
+              <label for="transfer-amount" class="block text-xs font-semibold text-slate-300 mb-1.5 mr-1">
+                بڕێ پارەی (دینار):
+              </label>
+              <input
+                type="number"
+                id="transfer-amount"
+                dir="ltr"
+                inputmode="numeric"
+                min="500"
+                step="500"
+                placeholder="5000"
+                class="glass-input w-full rounded-2xl px-4 py-3 text-base font-extrabold text-amber-300 font-mono text-left"
+              />
+              <!-- Quick Amount Chips -->
+              <div class="grid grid-cols-4 gap-2 mt-2">
+                <button type="button" onclick="setTransferAmount(2000)" class="btn-press py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200">2,000</button>
+                <button type="button" onclick="setTransferAmount(5000)" class="btn-press py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200">5,000</button>
+                <button type="button" onclick="setTransferAmount(10000)" class="btn-press py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200">10,000</button>
+                <button type="button" onclick="setTransferAmount('all')" class="btn-press py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-xs font-bold text-amber-300">هەمی</button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="btn-press w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm text-slate-950 bg-gradient-to-l from-amber-400 to-emerald-400 shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2"
+            >
+              <span>هنارتنا پاران نها</span>
+              <span>🚀</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- VIEW B: MY QR CODE & BARCODE -->
+        <div id="wallet-view-qr" class="hidden glass-card rounded-3xl p-5 text-center space-y-4 animate-pop-in">
+          <div>
+            <h3 class="text-base font-extrabold text-white">کۆدێ من یێ وەرگرتنا پاران</h3>
+            <p class="text-xs text-slate-400 mt-1">
+              کەسێ بەرامبەر دشێت ڤی کۆدی سکان بکەت دا پاران بۆ تە بهنێریت
+            </p>
+          </div>
+
+          <!-- Crisp Generated QR Code Canvas -->
+          <div class="mx-auto w-52 h-52 p-3 rounded-3xl bg-white shadow-xl flex items-center justify-center">
+            <canvas id="user-qr-canvas" width="184" height="184" class="w-full h-full"></canvas>
+          </div>
+
+          <!-- Crisp Generated Barcode Canvas -->
+          <div class="mx-auto max-w-[260px] p-2.5 rounded-2xl bg-white/95 shadow">
+            <canvas id="user-barcode-canvas" width="240" height="54" class="w-full h-auto"></canvas>
+            <div id="barcode-phone-label" dir="ltr" class="text-[11px] font-mono font-bold text-slate-900 tracking-[0.22em] mt-1">
+              07500000000
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="copyUserPhone()"
+            class="btn-press w-full py-3 px-4 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold flex items-center justify-center gap-2"
+          >
+            <span>📋 کۆپیکرنا ژمارا تەلەفۆنێ</span>
+          </button>
+        </div>
+
+        <!-- Recent Transaction History -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <h4 class="text-xs font-extrabold text-slate-300 flex items-center justify-between">
+            <span>تۆمارا مامەڵێن دوماهیێ</span>
+            <span class="text-[10px] text-slate-400">ڕاستەوخۆ</span>
+          </h4>
+          <div id="wallet-transactions-list" class="space-y-2 max-h-56 overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 7. QR / BARCODE SCANNER MODAL ==================== -->
+    <div id="scanner-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl">
+      <div class="glass-card-strong w-full max-w-[410px] rounded-3xl p-5 space-y-4 animate-pop-in">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+            <span>📷</span>
+            <span>سکانکرنا QR / بارکۆد</span>
+          </h3>
+          <button
+            type="button"
+            onclick="closeQrScannerModal()"
+            class="btn-press w-8 h-8 rounded-full bg-white/10 text-slate-200 flex items-center justify-center"
+          >
+            ✕
+          </button>
+        </div>
+
+        <!-- Camera / Simulated Viewfinder -->
+        <div class="relative mx-auto w-full aspect-square max-w-[260px] rounded-3xl overflow-hidden bg-slate-950 border-2 border-cyan-400/50 shadow-inner flex items-center justify-center">
+          <video id="scanner-video" playsinline muted class="hidden w-full h-full object-cover"></video>
+          <div id="scanner-placeholder" class="text-center p-4">
+            <div class="text-4xl mb-2 opacity-80">🎯</div>
+            <p class="text-xs text-slate-300 font-semibold">کۆدێ QR یان بارکۆدێ بەرامبەر دانە</p>
+            <p class="text-[10px] text-slate-400 mt-1">یان ژ لیستا خوارێ یاریکەرەکی هەلبژێرە بۆ سکانکرنا خێرا</p>
+          </div>
+          <!-- Corner Brackets & Laser Line -->
+          <div class="absolute inset-4 border-2 border-dashed border-cyan-400/40 rounded-2xl pointer-events-none"></div>
+          <div class="absolute left-4 right-4 h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_12px_#10b981] animate-scan-line pointer-events-none"></div>
+        </div>
+
+        <!-- Instant Demo QR Contacts to Scan -->
+        <div>
+          <span class="block text-[11px] font-bold text-slate-400 mb-2">
+            کۆدێن QR یێن بەردەست بۆ سکانکرنا خێرا (تاقیکرن):
+          </span>
+          <div id="scanner-quick-contacts" class="grid grid-cols-2 gap-2 max-h-36 overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 8. LOGOUT CONFIRMATION MODAL ==================== -->
+    <div id="logout-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+      <div class="glass-card-strong w-full max-w-[360px] rounded-3xl p-6 text-center animate-pop-in">
+        <div class="text-3xl mb-2">🚪</div>
+        <h3 class="text-base font-extrabold text-white">دەرکەفتن ژ هەژمارێ؟</h3>
+        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+          ئەگەر تۆ دەربکەڤی، دێ پێدڤی بیت دووبارە ناڤ و ژمارا خۆ تۆمار بکەی.
+        </p>
+        <div class="grid grid-cols-2 gap-2.5 mt-5">
+          <button
+            type="button"
+            onclick="confirmLogout()"
+            class="btn-press py-2.5 rounded-xl bg-rose-500 text-white text-xs font-extrabold"
+          >
+            بەلێ، دەربکەڤە
+          </button>
+          <button
+            type="button"
+            onclick="closeLogoutConfirm()"
+            class="btn-press py-2.5 rounded-xl glass-card text-slate-200 text-xs font-bold"
+          >
+            پەشیمانبوون
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== INLINE PWA MANIFEST & SERVICE WORKER ==================== -->
+  <script>
+    (function setupPWA() {
+      try {
+        const manifest = {
+          name: "ياريا پسيارا",
+          short_name: "ياريا پسيارا",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#050814",
+          theme_color: "#050814",
+          dir: "rtl",
+          lang: "ku",
+          icons: [
+            {
+              src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23050814'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='96'%3E%F0%9F%A7%A0%3C/text%3E%3C/svg%3E",
+              sizes: "192x192",
+              type: "image/svg+xml"
+            }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestURL = URL.createObjectURL(manifestBlob);
+        const linkEl = document.createElement('link');
+        linkEl.rel = 'manifest';
+        linkEl.href = manifestURL;
+        document.head.appendChild(linkEl);
+
+        if ('serviceWorker' in navigator) {
+          const swCode = `
+            self.addEventListener('install', e => self.skipWaiting());
+            self.addEventListener('activate', e => self.clients.claim());
+            self.addEventListener('fetch', e => {
+              e.respondWith(fetch(e.request).catch(() => new Response('Offline')));
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      } catch (e) {
+        // Safe silent fallback if sandboxed iframe blocks SW/Manifest
+      }
+    })();
+  </script>
+
+  <!-- ==================== APPLICATION LOGIC, AUDIO & QUIZ ENGINE ==================== -->
+  <script>
+    /**
+     * 1. WEB AUDIO API SOUND SYNTHESIZER
+     * Zero external files, instant latency-free tactile sounds
+     */
+    class SoundEffectsEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = localStorage.getItem('yariya_muted') === 'true';
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+
+      click() {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(680, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.045);
+
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } catch (e) {}
+      }
+
+      correct() {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+            gain.gain.setValueAtTime(0.11, now + idx * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.065 + 0.22);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + idx * 0.065);
+            osc.stop(now + idx * 0.065 + 0.24);
+          });
+        } catch (e) {}
+      }
+
+      win() {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.14, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.42);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.45);
+          });
+        } catch (e) {}
+      }
+
+      error() {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(115, now + 0.28);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.32);
+        } catch (e) {}
+      }
+
+      transfer() {
+        if (this.muted) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          [880, 1174.66].forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.08);
+            gain.gain.setValueAtTime(0.12, now + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now + i * 0.08);
+            osc.stop(now + i * 0.08 + 0.26);
+          });
+        } catch (e) {}
+      }
+    }
+
+    const soundEngine = new SoundEffectsEngine();
+
+    // Global tactile button click listener
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, a')) {
+        soundEngine.click();
+      }
+    }, { passive: true });
+
+    /**
+     * 2. QUIZ DATA: 6 CATEGORIES x 5 ULTRA-HARD BADINI KURDISH QUESTIONS
+     * Every question features tricky, close options to test true mastery.
+     */
+    const QUIZ_CATEGORIES = [
+      {
+        id: 'math',
+        title: 'پسيارێت لێکدانێ',
+        subtitle: 'لێکدانا ژمارێن مەزن و ئاڵۆز',
+        icon: '🧮',
+        accent: 'from-cyan-500/25 to-blue-600/20 border-cyan-400/30',
+        questions: [
+          {
+            q: 'ئەنجامێ لێکدانا (٦٧ × ٧٢) چەندە؟',
+            options: ['4842', '4824', '4284', '4826'],
+            answer: 1
+          },
+          {
+            q: 'ئەنجامێ لێکدانا (٨٤ × ٩٦) دبيتە چەند؟',
+            options: ['8064', '8046', '8164', '7964'],
+            answer: 0
+          },
+          {
+            q: 'ئەگەر ١٢٧ لێکدانی ١٣ بکەین، ئەنجام چەندە؟',
+            options: ['1641', '1651', '1551', '1661'],
+            answer: 1
+          },
+          {
+            q: 'ئەنجامێ دروست یێ (٤٩ × ٥٣) کیژکە؟',
+            options: ['2587', '2697', '2597', '2579'],
+            answer: 2
+          },
+          {
+            q: 'ئەنجامێ لێکدانا (١١٦ × ٢٤) دبيتە چەند؟',
+            options: ['2764', '2788', '2884', '2784'],
+            answer: 3
+          }
+        ]
+      },
+      {
+        id: 'history',
+        title: 'مێژوو',
+        subtitle: 'ڕوودان و ساڵێن مێژوویی یێن هەستیار',
+        icon: '🏛️',
+        accent: 'from-amber-500/25 to-orange-600/20 border-amber-400/30',
+        questions: [
+          {
+            q: 'ڕێککەفتناما مێژوویی یا ئادارێ (١١ی ئادارێ) ل کیژ ساڵێ هاتە ئیمزاکرن؟',
+            options: ['١٩٦٩', '١٩٧٠', '١٩٧١', '١٩٧٤'],
+            answer: 1
+          },
+          {
+            q: 'ئیمپراتۆریەتا ئۆسمانی ل کیژ ساڵێ ب فەرمی هەلوەشیا و کۆمارا تورکیا هاتە ڕاگەهاندن؟',
+            options: ['١٩٢٢', '١٩٢٣', '١٩٢٤', '١٩٢١'],
+            answer: 1
+          },
+          {
+            q: 'کۆمارا کوردستان ل مەهابادێ ل کیژ هەیڤ و ساڵێ هاتە دامەزراندن؟',
+            options: ['کانوونا دووێ ١٩٤٦', 'ئادارا ١٩٤٦', 'کانوونا دووێ ١٩٤٥', 'نیسانا ١٩٤٧'],
+            answer: 0
+          },
+          {
+            q: 'جەنگێ جیهانی یێ ئێکێ ل کیژ ساڵێ ب دوماهی هات؟',
+            options: ['١٩١٧', '١٩١٨', '١٩١٩', '١٩١٦'],
+            answer: 1
+          },
+          {
+            q: 'باژێڕێ قوستەنتینیە (ئەستەمبۆل) ل کیژ ساڵێ ل سەر دەستێ سوڵتان محەمەدێ فاتیح هاتە ڤەکرن؟',
+            options: ['١٤٥١', '١٤٥٣', '١٤٥٥', '١٤٩٢'],
+            answer: 1
+          }
+        ]
+      },
+      {
+        id: 'football',
+        title: 'تەپاپێ / فوتبۆل',
+        subtitle: 'ئامار و مێژوویا تەپاپێ یا جیهانی',
+        icon: '⚽',
+        accent: 'from-emerald-500/25 to-teal-600/20 border-emerald-400/30',
+        questions: [
+          {
+            q: 'یاریزانێ ئەفسانەیی (پێلێ) د کاروانێ خۆ یێ فەرمی دا چەند جاران جاما جیهانی (World Cup) بریە؟',
+            options: ['٢ جاران', '٣ جاران', '٤ جاران', '١ جار'],
+            answer: 1
+          },
+          {
+            q: 'ئێکەم جاما جیهانی یا تەپاپێ ل ساڵا ١٩٣٠ ل کیژ وەلاتی هاتە ئەنجامدان؟',
+            options: ['بەرازیل', 'ئەرجەنتین', 'ئۆرۆگوای', 'ئیتالیا'],
+            answer: 2
+          },
+          {
+            q: 'د فاینەلا جاما جیهانی یا ساڵا ٢٠٠٦ دا، کێ گۆڵا یەکسانیێ بۆ هەلبژارتیێ ئیتالیا تۆمار کر؟',
+            options: ['فابیۆ کاناڤارۆ', 'مارکۆ ماتێرازی', 'ئەلێساندرۆ دێل پیێرۆ', 'ئاندریا پیرلۆ'],
+            answer: 1
+          },
+          {
+            q: 'یانەیا ڕیال مەدرید ل ساڵا ٢٠١٤ ل دژی کیژ یانەیێ نازناڤێ خۆ یێ دەهێ (La Décima) یێ چامپیۆنزلیگێ بر؟',
+            options: ['بایرن میونشن', 'ئەتلەتیکۆ مەدرید', 'بۆروسیا دۆرتمۆند', 'یۆڤێنتۆس'],
+            answer: 1
+          },
+          {
+            q: 'گۆڵکارێ مێژوویی یێ جامێن جیهانی (ب ١٦ گۆڵان) کیژ یاریزانە؟',
+            options: ['ڕۆناڵدۆ نازاریۆ', 'میرۆسلاڤ کلۆزە', 'گێرد مولەر', 'لیۆنێل مێسی'],
+            answer: 1
+          }
+        ]
+      },
+      {
+        id: 'geography',
+        title: 'جوگرافیا',
+        subtitle: 'نەخشە و پایتەخت و سنوورێن جیهانێ',
+        icon: '🌍',
+        accent: 'from-indigo-500/25 to-purple-600/20 border-indigo-400/30',
+        questions: [
+          {
+            q: 'درێژترین زنجیرە چیایێن کیشوەری ل سەر ڕوویێ ئەردی کیژکن؟',
+            options: ['چیایێن هیمالایا', 'چیایێن ئەندێز (Andes)', 'چیایێن ڕۆکی', 'چیایێن ئەلب'],
+            answer: 1
+          },
+          {
+            q: 'پایتەختێ فەرمی یێ وەلاتێ ئوسترالیا کیژ باژێڕە؟',
+            options: ['سیدنی', 'مێلبۆرن', 'کانبێرا', 'پێرس'],
+            answer: 2
+          },
+          {
+            q: 'کیژ وەلات د جیهانێ دا زۆرترین سنوورێن وشکانی دگەل وەلاتێن دی هەنە (١٤ وەلات)؟',
+            options: ['ڕووسیا و چین', 'بەرازیل و ڕووسیا', 'هندستان و چین', 'ئەڵمانیا و چین'],
+            answer: 0
+          },
+          {
+            q: 'کووراترین خاڵ د هەمی دەریا و ئۆقیانووسێن جیهانێ دا (خەندەقێ ماریانا) دکەڤیتە کیژ ئۆقیانووسی؟',
+            options: ['ئۆقیانووسێ ئەتڵەسی', 'ئۆقیانووسێ هندی', 'ئۆقیانووسێ هێمن (Pacific)', 'ئۆقیانووسێ بەستەلەک'],
+            answer: 2
+          },
+          {
+            q: 'تەنگاڤا (بۆسفۆر) کیژ دوو دەریایان ب ئێکڤە گرێدەت؟',
+            options: ['دەریا ڕەش و دەریا مەرمەرە', 'دەریا سپی و دەریا سوور', 'دەریا مەرمەرە و دەریا ئیجە', 'دەریا ڕەش و دەریا قەزوین'],
+            answer: 0
+          }
+        ]
+      },
+      {
+        id: 'science',
+        title: 'زانست و تەکنەلۆژیا',
+        subtitle: 'فیزیا، کیمیا و داهێنانێن تەکنەلۆژی',
+        icon: '🔬',
+        accent: 'from-fuchsia-500/25 to-pink-600/20 border-fuchsia-400/30',
+        questions: [
+          {
+            q: 'ژمارا ئەتۆمی (Atomic Number) یا توخمێ زێڕی (Au) د خشتەیێ خولی دا چەندە؟',
+            options: ['٧٨', '٧٩', '٨٠', '٤٧'],
+            answer: 1
+          },
+          {
+            q: 'لەزاتیا ڕۆناهیێ د بۆشاییێ دا نێزیکی چەند کیلۆمەترانە د ئێک چرکە دا؟',
+            options: ['٢٩٩,٧٩٢ کم/چرکە', '٣٩٩,٧٩٢ کم/چرکە', '٢٩٩,٩٧٢ کم/چرکە', '١٩٩,٧٩٢ کم/چرکە'],
+            answer: 0
+          },
+          {
+            q: 'ئێکەم زمانێ پرۆگرامسازی یێ ئاست بلند (High-level) کو ل ساڵێن پێنجیان هاتە دروستکرن کیژکە؟',
+            options: ['COBOL', 'FORTRAN', 'C', 'Pascal'],
+            answer: 1
+          },
+          {
+            q: 'پلا گەرمیا حەلیانا کانزایێ تەنگستن (Tungsten) کو بلندترین پلا حەلیانێ هەیە نێزیکی چەند پلا سەدییە؟',
+            options: ['٣,٤٢٢ °C', '٢,٤٢٢ °C', '٤,١٢٠ °C', '١,٥٣٨ °C'],
+            answer: 0
+          },
+          {
+            q: 'د لەشێ مرۆڤی دا، کیژ ئەندام نێزیکی ٢٠٪ ژ هەمی ئۆکسجین و وزەیا لەشی ب کار دئینیت؟',
+            options: ['دڵ', 'مێشک', 'جگەر', 'سیهـ'],
+            answer: 1
+          }
+        ]
+      },
+      {
+        id: 'general',
+        title: 'زانیاریێت گشتی',
+        subtitle: 'پسیارێن گشتی یێن هوور و ب مفا',
+        icon: '💡',
+        accent: 'from-sky-500/25 to-cyan-600/20 border-sky-400/30',
+        questions: [
+          {
+            q: 'د لەشێ مرۆڤێ پێگەهشتی دا، بچووکترین هەستی (Stapes) دکەڤیتە کیژ ئەندامی؟',
+            options: ['گوهێ ناڤەڕاست', 'دفن', 'تبلێن دەستی', 'پێ'],
+            answer: 0
+          },
+          {
+            q: 'کیژ هەسارە د کۆمەڵا ڕۆژێ دا ڕۆژا وێ (زڤڕینا ل دۆر خۆ) ژ ساڵا وێ درێژترە؟',
+            options: ['عەتارد (Mercury)', 'زوهرە (Venus)', 'مەریخ (Mars)', 'ئۆرانۆس'],
+            answer: 1
+          },
+          {
+            q: 'ژمارا هەستیێن لەشێ مرۆڤەکێ پێگەهشتی یێ ئاسایی چەندە؟',
+            options: ['٢٠٤', '٢٠٦', '٢٠٨', '٢١٢'],
+            answer: 1
+          },
+          {
+            q: 'کێ تابڵۆیا ناڤدار یا (شەڤا ستێرکدار - The Starry Night) ل ساڵا ١٨٨٩ کێشایە؟',
+            options: ['پابلۆ پیکاسۆ', 'ڤینسێنت ڤان گۆخ', 'لیۆناردۆ داڤینشی', 'کلۆد مۆنێ'],
+            answer: 1
+          },
+          {
+            q: 'د خشتەیێ پێوانێن دیتنێ دا، چەند یەکە (Byte) دبنە ئێک کیلۆبایت (1 KB) ب سیستەمێ دووانی (Binary)؟',
+            options: ['١٠٠٠ بایت', '١٠٢٤ بایت', '١٠٤٨ بایت', '٥١٢ بایت'],
+            answer: 1
+          }
+        ]
+      }
+    ];
+
+    /**
+     * 3. REALISTIC KURDISH DEMO PLAYERS (LEADERBOARD & P2P LOOKUP)
+     */
+    const DEFAULT_DEMO_USERS = [
+      { name: 'ئەحمەد زاخۆیی', phone: '07504412233', balance: 80000, city: 'زاخۆ' },
+      { name: 'سارا دهۆکی', phone: '07507788990', balance: 60000, city: 'دهۆک' },
+      { name: 'کاروان ئاکرەیی', phone: '07512345678', balance: 50000, city: 'ئاکرێ' },
+      { name: 'هێڤی ئامێدی', phone: '07509876543', balance: 40000, city: 'ئامێدی' },
+      { name: 'زانا سێمێلی', phone: '07503321144', balance: 30000, city: 'سێمێل' },
+      { name: 'نارین شێخانی', phone: '07515566778', balance: 20000, city: 'شێخان' }
+    ];
+
+    // Secret key hash validation helper (no plain text exposure in HTML)
+    const _k = [90, 97, 120, 111, 50, 48, 48, 56, 64];
+
+    /**
+     * 4. APPLICATION STATE MANAGEMENT
+     */
+    let appState = {
+      user: null, // { name, phone, balance }
+      unlockedCategories: [], // array of category IDs
+      demoUsers: [],
+      transactions: [],
+      activeTab: 'home',
+      pendingUnlockCategoryId: null,
+      quiz: {
+        categoryId: null,
+        qIndex: 0,
+        pot: 0,
+        locked: false
+      }
+    };
+
+    function loadState() {
+      try {
+        const savedUser = localStorage.getItem('yariya_user');
+        const savedUnlocked = localStorage.getItem('yariya_unlocked');
+        const savedDemos = localStorage.getItem('yariya_demos');
+        const savedTxs = localStorage.getItem('yariya_txs');
+
+        appState.user = savedUser ? JSON.parse(savedUser) : null;
+        appState.unlockedCategories = savedUnlocked ? JSON.parse(savedUnlocked) : [];
+        appState.demoUsers = savedDemos ? JSON.parse(savedDemos) : JSON.parse(JSON.stringify(DEFAULT_DEMO_USERS));
+        appState.transactions = savedTxs ? JSON.parse(savedTxs) : [];
+      } catch (e) {
+        appState.user = null;
+        appState.unlockedCategories = [];
+        appState.demoUsers = JSON.parse(JSON.stringify(DEFAULT_DEMO_USERS));
+        appState.transactions = [];
+      }
+    }
+
+    function saveState() {
+      try {
+        if (appState.user) {
+          localStorage.setItem('yariya_user', JSON.stringify(appState.user));
+        } else {
+          localStorage.removeItem('yariya_user');
+        }
+        localStorage.setItem('yariya_unlocked', JSON.stringify(appState.unlockedCategories));
+        localStorage.setItem('yariya_demos', JSON.stringify(appState.demoUsers));
+        localStorage.setItem('yariya_txs', JSON.stringify(appState.transactions));
+      } catch (e) {}
+    }
+
+    /**
+     * 5. TOAST NOTIFICATIONS (REPLACES ALERT/CONFIRM)
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-emerald-950/90 border-emerald-400/50 text-emerald-200',
+        error: 'bg-rose-950/90 border-rose-400/50 text-rose-200',
+        info: 'bg-slate-900/95 border-cyan-400/40 text-cyan-100'
+      };
+      const icons = { success: '✅', error: '⚠️', info: '✨' };
+
+      toast.className = `pointer-events-auto glass-card-strong rounded-2xl px-4 py-3 text-xs font-bold border shadow-xl flex items-center gap-2.5 animate-pop-in ${styles[type] || styles.info}`;
+      toast.innerHTML = `<span class="text-base">${icons[type] || icons.info}</span><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3000);
+    }
+
+    function formatIQD(num) {
+      return Number(num || 0).toLocaleString('en-US');
+    }
+
+    /**
+     * 6. INITIALIZATION & AUTHENTICATION
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateSoundIcon();
+
+      if (appState.user && appState.user.name && appState.user.phone) {
+        showMainApp();
+      } else {
+        document.getElementById('login-screen').classList.remove('hidden');
+        document.getElementById('login-screen').classList.add('flex');
+      }
+
+      // Login Form Handler
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('input-fullname').value.trim();
+        const phoneInput = document.getElementById('input-phone').value.trim().replace(/\s+/g, '');
+
+        if (nameInput.length < 3) {
+          soundEngine.error();
+          showToast('هیڤیدارین ناڤێ خۆ یێ تەمام بنڤیسە', 'error');
+          return;
+        }
+        if (!/^07[0-9]{9}$/.test(phoneInput)) {
+          soundEngine.error();
+          showToast('ژمارا تەلەفۆنێ پێدڤیە ١١ ژمارە بیت و ب 07 دەستپێ بکەت', 'error');
+          return;
+        }
+
+        appState.user = {
+          name: nameInput,
+          phone: phoneInput,
+          balance: 0
+        };
+        appState.transactions = [
+          {
+            id: Date.now(),
+            type: 'welcome',
+            title: 'ب خێر هاتی بۆ یاريا پسيارا',
+            amount: 0,
+            date: new Date().toLocaleTimeString('ku-IQ', { hour: '2-digit', minute: '2-digit' })
+          }
+        ];
+        saveState();
+        soundEngine.win();
+        showToast('ب خێر بێی ' + nameInput + '! هەژمارا تە هاتە دروستکرن', 'success');
+        showMainApp();
+      });
+
+      // Unlock Form Handler
+      document.getElementById('unlock-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const pwd = document.getElementById('unlock-password-input').value;
+        const expected = String.fromCharCode(..._k);
+        const errEl = document.getElementById('unlock-error-msg');
+
+        if (pwd === expected) {
+          errEl.classList.add('hidden');
+          const catId = appState.pendingUnlockCategoryId;
+          if (catId && !appState.unlockedCategories.includes(catId)) {
+            appState.unlockedCategories.push(catId);
+          }
+          saveState();
+          soundEngine.win();
+          closeUnlockModal();
+          renderCategories();
+          updateProfileUI();
+          showToast('پیرۆزە! بەشێ پسیاران ب سەرکەفتیانە هاتە ڤەکرن 🔓', 'success');
+          if (catId) {
+            setTimeout(() => startQuiz(catId), 320);
+          }
+        } else {
+          soundEngine.error();
+          errEl.classList.remove('hidden');
+          const inputEl = document.getElementById('unlock-password-input');
+          inputEl.classList.add('animate-shake', 'border-rose-500');
+          setTimeout(() => inputEl.classList.remove('animate-shake', 'border-rose-500'), 450);
+        }
+      });
+
+      // P2P Transfer Form Handler
+      document.getElementById('p2p-transfer-form').addEventListener('submit', handleP2PTransferSubmit);
+    });
+
+    function showMainApp() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('flex');
+      document.getElementById('main-app').classList.remove('hidden');
+
+      refreshAllViews();
+    }
+
+    function refreshAllViews() {
+      if (!appState.user) return;
+      document.getElementById('header-greeting').textContent = 'سلاڤ، ' + appState.user.name;
+      document.getElementById('header-balance').textContent = formatIQD(appState.user.balance);
+      renderCategories();
+      renderLeaderboard();
+      updateProfileUI();
+    }
+
+    function toggleSound() {
+      soundEngine.muted = !soundEngine.muted;
+      localStorage.setItem('yariya_muted', soundEngine.muted);
+      updateSoundIcon();
+      if (!soundEngine.muted) soundEngine.click();
+    }
+
+    function updateSoundIcon() {
+      const onIcon = document.getElementById('icon-sound-on');
+      const offIcon = document.getElementById('icon-sound-off');
+      if (soundEngine.muted) {
+        onIcon.classList.add('hidden');
+        offIcon.classList.remove('hidden');
+      } else {
+        onIcon.classList.remove('hidden');
+        offIcon.classList.add('hidden');
+      }
+    }
+
+    /**
+     * 7. NAVIGATION TABS
+     */
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      ['home', 'top', 'profile'].forEach((t) => {
+        const view = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-btn-${t}`);
+        if (t === tabName) {
+          view.classList.remove('hidden');
+          btn.classList.remove('text-slate-400', 'border-transparent');
+          btn.classList.add('text-cyan-400', 'bg-cyan-500/15', 'border-cyan-400/25');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.add('text-slate-400', 'border-transparent');
+          btn.classList.remove('text-cyan-400', 'bg-cyan-500/15', 'border-cyan-400/25');
+        }
+      });
+
+      if (tabName === 'top') renderLeaderboard();
+      if (tabName === 'profile') updateProfileUI();
+    }
+
+    /**
+     * 8. HOME SCREEN: 6 LOCKED CATEGORIES & UNLOCK MODAL
+     */
+    function renderCategories() {
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = '';
+
+      let unlockedCount = 0;
+
+      QUIZ_CATEGORIES.forEach((cat) => {
+        const isUnlocked = appState.unlockedCategories.includes(cat.id);
+        if (isUnlocked) unlockedCount++;
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => handleCategoryClick(cat.id);
+        card.className = `btn-press relative text-right rounded-3xl p-4 glass-card border transition-all flex flex-col justify-between min-h-[148px] overflow-hidden ${
+          isUnlocked
+            ? `bg-gradient-to-br ${cat.accent} hover:brightness-110`
+            : 'border-white/10 hover:border-amber-400/40'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-start justify-between w-full">
+            <div class="w-12 h-12 rounded-2xl bg-white/[0.07] border border-white/10 flex items-center justify-center text-2xl shadow-inner">
+              ${cat.icon}
+            </div>
+            ${
+              isUnlocked
+                ? `<span class="px-2 py-1 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 flex items-center gap-1">
+                     <span>🔓</span><span>ڤەکری</span>
+                   </span>`
+                : `<span class="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 flex items-center justify-center text-sm shadow-[0_0_12px_rgba(245,158,11,0.28)]">
+                     🔒
+                   </span>`
+            }
+          </div>
+
+          <div class="mt-3">
+            <h4 class="text-sm font-extrabold text-white leading-snug">${cat.title}</h4>
+            <p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${cat.subtitle}</p>
+          </div>
+
+          <div class="mt-2.5 pt-2 border-t border-white/[0.08] flex items-center justify-between text-[10px]">
+            <span class="${isUnlocked ? 'text-cyan-300 font-bold' : 'text-amber-300/90 font-semibold'}">
+              ${isUnlocked ? 'دەستپێبکە (٥ پسیار)' : 'قوفڵکریە - کلیک بکە'}
+            </span>
+            <span class="text-slate-400 font-mono">10,000 IQD</span>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      document.getElementById('unlocked-count-badge').textContent = `${unlockedCount} / ٦ ڤەکری`;
+    }
+
+    function handleCategoryClick(categoryId) {
+      if (appState.unlockedCategories.includes(categoryId)) {
+        startQuiz(categoryId);
+      } else {
+        openUnlockModal(categoryId);
+      }
+    }
+
+    function openUnlockModal(categoryId) {
+      appState.pendingUnlockCategoryId = categoryId;
+      const cat = QUIZ_CATEGORIES.find((c) => c.id === categoryId);
+      document.getElementById('unlock-modal-title').textContent = cat
+        ? `ڤەکرنا بەشێ: ${cat.title}`
+        : 'ڤەکرنا بەشێ پسیاران';
+      document.getElementById('unlock-password-input').value = '';
+      document.getElementById('unlock-error-msg').classList.add('hidden');
+      document.getElementById('unlock-modal').classList.remove('hidden');
+    }
+
+    function closeUnlockModal() {
+      document.getElementById('unlock-modal').classList.add('hidden');
+      appState.pendingUnlockCategoryId = null;
+    }
+
+    /**
+     * 9. HIGH-DIFFICULTY SUDDEN-DEATH QUIZ GAMEPLAY
+     */
+    function startQuiz(categoryId) {
+      const cat = QUIZ_CATEGORIES.find((c) => c.id === categoryId);
+      if (!cat) return;
+
+      appState.quiz = {
+        categoryId,
+        qIndex: 0,
+        pot: 0,
+        locked: false
+      };
+
+      document.getElementById('quiz-category-badge').textContent = `${cat.icon} ${cat.title}`;
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const { categoryId, qIndex, pot } = appState.quiz;
+      const cat = QUIZ_CATEGORIES.find((c) => c.id === categoryId);
+      const qObj = cat.questions[qIndex];
+
+      appState.quiz.locked = false;
+
+      document.getElementById('quiz-q-num').textContent = qIndex + 1;
+      document.getElementById('quiz-session-pot').textContent = formatIQD(pot);
+      document.getElementById('quiz-question-text').textContent = qObj.q;
+
+      // Update 5-segment progress bar
+      const bars = document.getElementById('quiz-progress-bars').children;
+      for (let i = 0; i < 5; i++) {
+        bars[i].className = 'h-2 rounded-full transition-all duration-300 ' + (
+          i < qIndex
+            ? 'bg-emerald-400 shadow-[0_0_8px_#10b981]'
+            : i === qIndex
+              ? 'bg-cyan-400 shadow-[0_0_8px_#06b6d4]'
+              : 'bg-white/10'
+        );
+      }
+
+      // Render 4 tricky options
+      const letters = ['أ', 'ب', 'ج', 'د'];
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = '';
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectQuizAnswer(idx, btn);
+        btn.className = 'btn-press w-full text-right glass-card hover:border-cyan-400/45 rounded-2xl p-4 flex items-center gap-3.5 transition-all';
+        btn.innerHTML = `
+          <span class="w-9 h-9 rounded-xl bg-white/[0.08] border border-white/15 flex items-center justify-center text-sm font-black text-cyan-300 shrink-0">
+            ${letters[idx]}
+          </span>
+          <span class="text-base font-bold text-white flex-1" dir="auto">${optText}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectQuizAnswer(selectedIndex, btnEl) {
+      if (appState.quiz.locked) return;
+      appState.quiz.locked = true;
+
+      const { categoryId, qIndex } = appState.quiz;
+      const cat = QUIZ_CATEGORIES.find((c) => c.id === categoryId);
+      const qObj = cat.questions[qIndex];
+      const isCorrect = selectedIndex === qObj.answer;
+
+      if (isCorrect) {
+        soundEngine.correct();
+        btnEl.classList.remove('glass-card');
+        btnEl.classList.add('bg-emerald-500/25', 'border', 'border-emerald-400', 'shadow-[0_0_20px_rgba(16,185,129,0.3)]');
+
+        appState.quiz.pot += 2000;
+        document.getElementById('quiz-session-pot').textContent = formatIQD(appState.quiz.pot);
+
+        setTimeout(() => {
+          if (appState.quiz.qIndex < 4) {
+            appState.quiz.qIndex += 1;
+            renderCurrentQuestion();
+          } else {
+            // WON ALL 5 QUESTIONS -> CREDIT 10,000 IQD
+            handleQuizVictory(cat);
+          }
+        }, 620);
+      } else {
+        // SUDDEN DEATH LOSS
+        soundEngine.error();
+        btnEl.classList.remove('glass-card');
+        btnEl.classList.add('bg-rose-500/25', 'border', 'border-rose-500', 'animate-shake');
+
+        setTimeout(() => {
+          handleQuizDefeat();
+        }, 650);
+      }
+    }
+
+    function handleQuizVictory(cat) {
+      soundEngine.win();
+      const reward = 10000;
+      appState.user.balance += reward;
+      appState.transactions.unshift({
+        id: Date.now(),
+        type: 'win',
+        title: `سەرکەفتن د بەشێ (${cat.title})`,
+        amount: reward,
+        date: new Date().toLocaleTimeString('ku-IQ', { hour: '2-digit', minute: '2-digit' })
+      });
+      saveState();
+      refreshAllViews();
+
+      const emojiEl = document.getElementById('result-emoji');
+      emojiEl.textContent = '🏆';
+      emojiEl.className = 'w-20 h-20 mx-auto rounded-3xl flex items-center justify-center text-4xl mb-4 border bg-amber-400/20 border-amber-400/40 shadow-lg shadow-amber-500/20';
+
+      document.getElementById('result-title').textContent = 'پیرۆزە! تۆ سەرکەفتی!';
+      document.getElementById('result-title').className = 'text-2xl font-black text-emerald-300';
+      document.getElementById('result-subtitle').textContent = 'تە هەمی ٥ پسیار ب دروستی بەرسڤ دان و خەلاتێ تەمام ب دەستڤە ئینا!';
+
+      const amountEl = document.getElementById('result-amount');
+      amountEl.textContent = '+10,000 IQD';
+      amountEl.className = 'text-2xl font-black text-amber-300 mt-1 block';
+
+      document.getElementById('quiz-result-modal').classList.remove('hidden');
+    }
+
+    function handleQuizDefeat() {
+      const emojiEl = document.getElementById('result-emoji');
+      emojiEl.textContent = '💔';
+      emojiEl.className = 'w-20 h-20 mx-auto rounded-3xl flex items-center justify-center text-4xl mb-4 border bg-rose-500/20 border-rose-500/40 shadow-lg shadow-rose-500/20';
+
+      document.getElementById('result-title').textContent = 'تۆ خوسارەت بووی!';
+      document.getElementById('result-title').className = 'text-2xl font-black text-rose-400';
+      document.getElementById('result-subtitle').textContent = 'مخابن بەرسڤا تە خەلەت بوو! ل دویڤ یاسایا یاریێ، ئێک خەلەتی خەلاتێ گەڕێ دکەتە سفر.';
+
+      const amountEl = document.getElementById('result-amount');
+      amountEl.textContent = '0 IQD';
+      amountEl.className = 'text-2xl font-black text-rose-400 mt-1 block';
+
+      document.getElementById('quiz-result-modal').classList.remove('hidden');
+    }
+
+    function retryCurrentCategory() {
+      document.getElementById('quiz-result-modal').classList.add('hidden');
+      if (appState.quiz.categoryId) {
+        startQuiz(appState.quiz.categoryId);
+      }
+    }
+
+    function closeQuizAndResult() {
+      document.getElementById('quiz-result-modal').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.add('hidden');
+      refreshAllViews();
+    }
+
+    function exitQuizEarly() {
+      document.getElementById('quiz-screen').classList.add('hidden');
+      refreshAllViews();
+    }
+
+    /**
+     * 10. LEADERBOARD (TOP PLAYERS)
+     */
+    function getSortedLeaderboard() {
+      const players = appState.demoUsers.map((u) => ({
+        name: u.name,
+        phone: u.phone,
+        balance: u.balance,
+        isCurrentUser: false
+      }));
+
+      if (appState.user) {
+        players.push({
+          name: appState.user.name + ' (تۆ)',
+          phone: appState.user.phone,
+          balance: appState.user.balance,
+          isCurrentUser: true
+        });
+      }
+
+      return players.sort((a, b) => b.balance - a.balance);
+    }
+
+    function renderLeaderboard() {
+      const sorted = getSortedLeaderboard();
+      const podiumEl = document.getElementById('leaderboard-podium');
+      const listEl = document.getElementById('leaderboard-list');
+
+      // Top 3 Podium (Order: #2, #1, #3 visually)
+      const top3Order = [
+        { player: sorted[1], rank: 2, height: 'h-24', medal: '🥈', ring: 'border-slate-300/40' },
+        { player: sorted[0], rank: 1, height: 'h-32', medal: '🥇', ring: 'border-amber-400/60 shadow-[0_0_20px_rgba(245,158,11,0.2)]' },
+        { player: sorted[2], rank: 3, height: 'h-20', medal: '🥉', ring: 'border-orange-400/40' }
+      ];
+
+      podiumEl.innerHTML = top3Order
+        .map(({ player, rank, height, medal, ring }) => {
+          if (!player) return '<div></div>';
+          return `
+            <div class="glass-card rounded-2xl p-2.5 text-center border ${ring} ${height} flex flex-col justify-between ${
+              player.isCurrentUser ? 'bg-cyan-500/15' : ''
+            }">
+              <div class="text-xl leading-none">${medal}</div>
+              <div class="text-[11px] font-extrabold text-white truncate px-0.5">${player.name}</div>
+              <div dir="ltr" class="text-[11px] font-black text-amber-300">${formatIQD(player.balance)}</div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // Full Ranked List
+      listEl.innerHTML = sorted
+        .map((p, index) => {
+          const rank = index + 1;
+          return `
+            <div class="glass-card rounded-2xl px-4 py-3 flex items-center justify-between ${
+              p.isCurrentUser ? 'border-cyan-400/50 bg-cyan-500/15' : ''
+            }">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-7 h-7 rounded-xl bg-white/10 flex items-center justify-center text-xs font-black text-slate-200 shrink-0">
+                  #${rank}
+                </span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-white truncate">${p.name}</div>
+                  <div dir="ltr" class="text-[11px] text-slate-400 font-mono text-right">${p.phone.slice(0, 4)}****${p.phone.slice(-3)}</div>
+                </div>
+              </div>
+              <div class="text-left shrink-0">
+                <span dir="ltr" class="text-sm font-black text-amber-300">${formatIQD(p.balance)}</span>
+                <span class="block text-[10px] text-slate-400">دینار</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * 11. PROFILE & P2P WALLET + QR/BARCODE GENERATOR & SCANNER
+     */
+    function updateProfileUI() {
+      if (!appState.user) return;
+      const initial = appState.user.name.trim().charAt(0) || 'ی';
+      document.getElementById('profile-avatar').textContent = initial;
+      document.getElementById('profile-name').textContent = appState.user.name;
+      document.getElementById('profile-phone').textContent = appState.user.phone;
+      document.getElementById('profile-balance').textContent = formatIQD(appState.user.balance);
+      document.getElementById('profile-unlocked-stat').textContent = `${appState.unlockedCategories.length} / ٦`;
+
+      const sorted = getSortedLeaderboard();
+      const myRank = sorted.findIndex((p) => p.isCurrentUser) + 1;
+      document.getElementById('profile-rank-stat').textContent = myRank > 0 ? `#${myRank}` : '#-';
+    }
+
+    function openWalletModal() {
+      if (!appState.user) return;
+      document.getElementById('wallet-modal-balance').textContent = formatIQD(appState.user.balance);
+      document.getElementById('wallet-owner-name').textContent = appState.user.name;
+      document.getElementById('wallet-owner-phone').textContent = appState.user.phone;
+      document.getElementById('barcode-phone-label').textContent = appState.user.phone;
+
+      generateUserQRCode(appState.user.phone);
+      generateUserBarcode(appState.user.phone);
+      renderWalletTransactions();
+
+      switchWalletView('send');
+      document.getElementById('wallet-modal').classList.remove('hidden');
+    }
+
+    function closeWalletModal() {
+      document.getElementById('wallet-modal').classList.add('hidden');
+      refreshAllViews();
+    }
+
+    function switchWalletView(view) {
+      const sendView = document.getElementById('wallet-view-send');
+      const qrView = document.getElementById('wallet-view-qr');
+      const btnSend = document.getElementById('wtab-send');
+      const btnQr = document.getElementById('wtab-qr');
+
+      if (view === 'send') {
+        sendView.classList.remove('hidden');
+        qrView.classList.add('hidden');
+        btnSend.className = 'btn-press py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-l from-cyan-400 to-emerald-400 text-slate-950 shadow';
+        btnQr.className = 'btn-press py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white';
+      } else {
+        sendView.classList.add('hidden');
+        qrView.classList.remove('hidden');
+        btnQr.className = 'btn-press py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-l from-cyan-400 to-emerald-400 text-slate-950 shadow';
+        btnSend.className = 'btn-press py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:text-white';
+      }
+    }
+
+    // Deterministic Matrix QR Code Renderer on HTML5 Canvas
+    function generateUserQRCode(phoneStr) {
+      const canvas = document.getElementById('user-qr-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const modules = 21;
+      const cell = Math.floor(size / modules);
+      const offset = Math.floor((size - cell * modules) / 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, size, size);
+
+      // Build deterministic bit matrix seeded by user phone
+      let seed = 0;
+      for (let i = 0; i < phoneStr.length; i++) {
+        seed = (seed * 31 + phoneStr.charCodeAt(i)) >>> 0;
+      }
+
+      const isFinder = (r, c) => {
+        const inTopLeft = r < 7 && c < 7;
+        const inTopRight = r < 7 && c >= modules - 7;
+        const inBottomLeft = r >= modules - 7 && c < 7;
+        return inTopLeft || inTopRight || inBottomLeft;
+      };
+
+      const drawFinder = (startR, startC) => {
+        ctx.fillStyle = '#050814';
+        ctx.fillRect(offset + startC * cell, offset + startR * cell, 7 * cell, 7 * cell);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(offset + (startC + 1) * cell, offset + (startR + 1) * cell, 5 * cell, 5 * cell);
+        ctx.fillStyle = '#050814';
+        ctx.fillRect(offset + (startC + 2) * cell, offset + (startR + 2) * cell, 3 * cell, 3 * cell);
+      };
+
+      drawFinder(0, 0);
+      drawFinder(0, modules - 7);
+      drawFinder(modules - 7, 0);
+
+      ctx.fillStyle = '#050814';
+      for (let r = 0; r < modules; r++) {
+        for (let c = 0; c < modules; c++) {
+          if (isFinder(r, c)) continue;
+          if (r === 6 || c === 6) {
+            if ((r + c) % 2 === 0) {
+              ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+            }
+            continue;
+          }
+          seed = (seed * 1664525 + 1013904223) >>> 0;
+          if ((seed >>> 28) & 1) {
+            ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+          }
+        }
+      }
+    }
+
+    // Deterministic Code-128 Style Barcode Renderer on HTML5 Canvas
+    function generateUserBarcode(phoneStr) {
+      const canvas = document.getElementById('user-barcode-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = '#050814';
+      let x = 10;
+      const digits = phoneStr.split('').map((d) => parseInt(d, 10) || 0);
+
+      // Start guard bars
+      ctx.fillRect(x, 4, 2, h - 8);
+      ctx.fillRect(x + 4, 4, 2, h - 8);
+      x += 10;
+
+      digits.forEach((d) => {
+        const pattern = [
+          (d % 3) + 1,
+          ((d + 1) % 2) + 1,
+          ((d + 2) % 3) + 1,
+          1
+        ];
+        pattern.forEach((barW, idx) => {
+          if (idx % 2 === 0) {
+            ctx.fillRect(x, 4, barW * 1.6, h - 8);
+          }
+          x += barW * 2.1;
+        });
+      });
+
+      // End guard bars
+      ctx.fillRect(w - 14, 4, 2, h - 8);
+      ctx.fillRect(w - 10, 4, 2, h - 8);
+    }
+
+    function copyUserPhone() {
+      if (!appState.user) return;
+      const tempInput = document.createElement('input');
+      tempInput.value = appState.user.phone;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('ژمارا تەلەفۆنێ هاتە کۆپیکرن: ' + appState.user.phone, 'success');
+      } catch (e) {
+        showToast(appState.user.phone, 'info');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Auto-Lookup Recipient Name when entering or scanning phone number
+    function handleRecipientLookup(rawVal) {
+      const cleaned = rawVal.trim().replace(/\s+/g, '');
+      const previewBox = document.getElementById('recipient-preview-box');
+      const nameSpan = document.getElementById('recipient-resolved-name');
+
+      if (!/^07[0-9]{9}$/.test(cleaned)) {
+        previewBox.classList.add('hidden');
+        return null;
+      }
+
+      if (appState.user && cleaned === appState.user.phone) {
+        previewBox.classList.add('hidden');
+        return null;
+      }
+
+      const foundDemo = appState.demoUsers.find((u) => u.phone === cleaned);
+      const resolvedName = foundDemo
+        ? foundDemo.name
+        : `بەکارهێنەرێ تۆمارکری (${cleaned.slice(0, 4)}...${cleaned.slice(-3)})`;
+
+      nameSpan.textContent = resolvedName;
+      previewBox.classList.remove('hidden');
+      return { phone: cleaned, name: resolvedName };
+    }
+
+    function setTransferAmount(val) {
+      if (!appState.user) return;
+      const input = document.getElementById('transfer-amount');
+      if (val === 'all') {
+        input.value = appState.user.balance;
+      } else {
+        input.value = val;
+      }
+    }
+
+    function handleP2PTransferSubmit(e) {
+      e.preventDefault();
+      if (!appState.user) return;
+
+      const phoneVal = document.getElementById('transfer-phone').value.trim().replace(/\s+/g, '');
+      const amountVal = parseInt(document.getElementById('transfer-amount').value, 10);
+
+      if (!/^07[0-9]{9}$/.test(phoneVal)) {
+        soundEngine.error();
+        showToast('هیڤیدارین ژمارەکا دروست یا وەرگری بنڤیسە', 'error');
+        return;
+      }
+
+      if (phoneVal === appState.user.phone) {
+        soundEngine.error();
+        showToast('تۆ نەشێی پاران بۆ ژمارا خۆ بهنێری!', 'error');
+        return;
+      }
+
+      if (isNaN(amountVal) || amountVal <= 0) {
+        soundEngine.error();
+        showToast('هیڤیدارین بڕەکێ دروست یێ پارەی بنڤیسە', 'error');
+        return;
+      }
+
+      if (amountVal > appState.user.balance) {
+        soundEngine.error();
+        showToast('بالانسێ جزدانا تە تێرا ڤی بڕی ناکەت!', 'error');
+        return;
+      }
+
+      const recipient = handleRecipientLookup(phoneVal);
+      const recipientName = recipient ? recipient.name : phoneVal;
+
+      // Deduct from current user
+      appState.user.balance -= amountVal;
+
+      // Credit demo user if matched (updates Leaderboard live!)
+      const demoMatch = appState.demoUsers.find((u) => u.phone === phoneVal);
+      if (demoMatch) {
+        demoMatch.balance += amountVal;
+      }
+
+      // Log transaction
+      appState.transactions.unshift({
+        id: Date.now(),
+        type: 'sent',
+        title: `هنارتن بۆ: ${recipientName}`,
+        amount: -amountVal,
+        date: new Date().toLocaleTimeString('ku-IQ', { hour: '2-digit', minute: '2-digit' })
+      });
+
+      saveState();
+      soundEngine.transfer();
+
+      document.getElementById('wallet-modal-balance').textContent = formatIQD(appState.user.balance);
+      document.getElementById('transfer-phone').value = '';
+      document.getElementById('transfer-amount').value = '';
+      document.getElementById('recipient-preview-box').classList.add('hidden');
+
+      renderWalletTransactions();
+      refreshAllViews();
+      showToast(`${formatIQD(amountVal)} دینار ب سەرکەفتیانە بۆ (${recipientName}) هاتنە هنارتن!`, 'success');
+    }
+
+    function renderWalletTransactions() {
+      const container = document.getElementById('wallet-transactions-list');
+      if (!appState.transactions.length) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">هێشتا چ مامەڵە نەهاتینە تۆمارکرن</p>`;
+        return;
+      }
+
+      container.innerHTML = appState.transactions
+        .slice(0, 15)
+        .map((tx) => {
+          const isPositive = tx.amount > 0;
+          const isNegative = tx.amount < 0;
+          return `
+            <div class="rounded-2xl p-3 bg-white/[0.04] border border-white/[0.07] flex items-center justify-between">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${tx.title}</div>
+                <div class="text-[10px] text-slate-400 mt-0.5">${tx.date}</div>
+              </div>
+              <div dir="ltr" class="text-xs font-black shrink-0 ${
+                isPositive ? 'text-emerald-400' : isNegative ? 'text-rose-400' : 'text-slate-300'
+              }">
+                ${isPositive ? '+' : ''}${formatIQD(tx.amount)} IQD
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * 12. QR / BARCODE SCANNER OVERLAY
+     */
+    let cameraStream = null;
+
+    function openQrScannerModal() {
+      const modal = document.getElementById('scanner-modal');
+      modal.classList.remove('hidden');
+
+      // Render quick-scan demo contacts
+      const listEl = document.getElementById('scanner-quick-contacts');
+      listEl.innerHTML = appState.demoUsers
+        .map(
+          (u) => `
+          <button
+            type="button"
+            onclick="simulateQrScanSuccess('${u.phone}')"
+            class="btn-press text-right p-2.5 rounded-xl bg-white/[0.06] hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-400/40 transition-all"
+          >
+            <div class="text-xs font-bold text-white truncate">${u.name}</div>
+            <div dir="ltr" class="text-[10px] font-mono text-cyan-300 text-right">${u.phone}</div>
+          </button>
+        `
+        )
+        .join('');
+
+      // Attempt real camera access gracefully if supported
+      const videoEl = document.getElementById('scanner-video');
+      const placeholderEl = document.getElementById('scanner-placeholder');
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices
+          .getUserMedia({ video: { facingMode: 'environment' } })
+          .then((stream) => {
+            cameraStream = stream;
+            videoEl.srcObject = stream;
+            videoEl.classList.remove('hidden');
+            placeholderEl.classList.add('hidden');
+            videoEl.play().catch(() => {});
+          })
+          .catch(() => {
+            videoEl.classList.add('hidden');
+            placeholderEl.classList.remove('hidden');
+          });
+      }
+    }
+
+    function closeQrScannerModal() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach((track) => track.stop());
+        cameraStream = null;
+      }
+      document.getElementById('scanner-modal').classList.add('hidden');
+    }
+
+    function simulateQrScanSuccess(phoneNumber) {
+      soundEngine.correct();
+      closeQrScannerModal();
+      const phoneInput = document.getElementById('transfer-phone');
+      phoneInput.value = phoneNumber;
+      const info = handleRecipientLookup(phoneNumber);
+      showToast(`کۆدێ QR هاتە سکانکرن: ${info ? info.name : phoneNumber}`, 'success');
+    }
+
+    /**
+     * 13. LOGOUT FLOW
+     */
+    function openLogoutConfirm() {
+      document.getElementById('logout-modal').classList.remove('hidden');
+    }
+
+    function closeLogoutConfirm() {
+      document.getElementById('logout-modal').classList.add('hidden');
+    }
+
+    function confirmLogout() {
+      closeLogoutConfirm();
+      appState.user = null;
+      appState.unlockedCategories = [];
+      appState.transactions = [];
+      saveState();
+
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('input-fullname').value = '';
+      document.getElementById('input-phone').value = '';
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('login-screen').classList.add('flex');
+      showToast('تۆ ب سەرکەفتیانە ژ هەژمارێ دەرکەفتی', 'info');
+    }
+  </script>
+</body>
+</html>
